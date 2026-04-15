@@ -83,9 +83,9 @@ export default function ListLayout({
 
   return (
     <>
-      <div className="divide-y divide-gray-200 dark:divide-gray-700">
+      <div className="space-y-4">
         <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
+          <h1 className="text-3xl leading-9 font-semibold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-5xl md:leading-14 dark:text-gray-100">
             {title}
           </h1>
           <div className="relative max-w-lg">
@@ -120,28 +120,31 @@ export default function ListLayout({
           {displayPosts.map((post) => {
             const { path, date, title, summary, tags } = post
             return (
-              <li key={path} className="py-4">
-                <article className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
-                  <dl>
-                    <dt className="sr-only">Published on</dt>
-                    <dd className="text-base leading-6 font-medium text-gray-500 dark:text-gray-400">
-                      <time dateTime={date}>{formatDate(date, siteMetadata.locale)}</time>
-                    </dd>
-                  </dl>
-                  <div className="space-y-3 xl:col-span-3">
-                    <div>
-                      <h3 className="text-2xl leading-8 font-bold tracking-tight">
-                        <Link href={`/${path}`} className="text-gray-900 dark:text-gray-100">
-                          {title}
-                        </Link>
-                      </h3>
-                      <div className="flex flex-wrap">
-                        {tags?.map((tag) => <Tag key={tag} text={tag} />)}
-                      </div>
+              <li key={path} className="py-6">
+                <article className="bg-white dark:bg-gray-900 rounded-lg p-6 hover:shadow-md transition-shadow duration-200 border border-gray-100 dark:border-gray-800">
+                  <div className="flex items-baseline justify-between mb-3">
+                    <time dateTime={date} className="text-sm text-gray-500 dark:text-gray-400">
+                      {formatDate(date, siteMetadata.locale)}
+                    </time>
+                    <div className="flex flex-wrap">
+                      {tags?.map((tag) => <Tag key={tag} text={tag} />)}
                     </div>
-                    <div className="prose max-w-none text-gray-500 dark:text-gray-400">
-                      {summary}
-                    </div>
+                  </div>
+                  <h3 className="text-xl leading-8 font-semibold tracking-tight mb-2">
+                    <Link href={`/${path}`} className="text-gray-900 dark:text-gray-100 hover:text-primary-500 dark:hover:text-primary-400 transition-colors duration-150">
+                      {title}
+                    </Link>
+                  </h3>
+                  <div className="prose max-w-none text-gray-500 dark:text-gray-400 leading-relaxed">
+                    {summary}
+                  </div>
+                  <div className="mt-3">
+                    <Link href={`/${path}`} className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400 text-sm font-medium inline-flex items-center gap-1 transition-colors duration-150">
+                      Read more
+                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </Link>
                   </div>
                 </article>
               </li>
